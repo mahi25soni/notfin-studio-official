@@ -1,48 +1,53 @@
-import { useRef, useEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef, useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 const Testimonials = () => {
-  const sectionRef = useRef(null)
-  const cardsRef = useRef([])
+  const sectionRef = useRef(null);
+  const cardsRef = useRef([]);
 
   const testimonials = [
     {
-      quote: "Notfin Studios transformed our brand story into something truly compelling. Their creative vision and attention to detail exceeded all expectations.",
-      author: "Sarah Chen",
+      quote:
+        "Notfin has been our go-to for BTS and edits. They understand the vibe instantly and deliver content that connects.",
+      author: "Parth Pandey",
+      role: "Creative Director",
+      company: "Notfunny",
+    },
+    {
+      quote:
+        "The Notfin team helped us scale our social media with clean, engaging edits. Super reliable and fast.",
+      author: "Abhisek Digra",
       role: "Marketing Director",
-      company: "TechFlow Inc."
+      company: "Cutiepaw",
     },
     {
-      quote: "Working with Notfin was a game-changer for our social media presence. They understand how to create content that truly resonates with audiences.",
-      author: "Marcus Rodriguez",
-      role: "Founder",
-      company: "GreenLeaf Co."
+      quote:
+        "Worked with Notfin on editing support for my film. Their precision and storytelling sense added real value.",
+      author: "Sanjeet Ray",
+      role: "Movie Director",
+      company: "",
     },
     {
-      quote: "The team at Notfin Studios doesn't just create content—they create experiences. Our campaign performance has never been better.",
-      author: "Emily Thompson",
-      role: "Brand Manager",
-      company: "Urban Collective"
+      quote:
+        "Notfin played a huge role in building our brand visuals. They made the content sharp, modern, and market-ready.",
+      author: "Ravindra Bishnoi",
+      role: "Founder & CEO",
+      company: "KieKie",
     },
-    {
-      quote: "Professional, creative, and results-driven. Notfin Studios helped us tell our story in a way that connected with our customers on a deeper level.",
-      author: "David Park",
-      role: "CEO",
-      company: "InnovateNow"
-    }
-  ]
+  ];
 
   useEffect(() => {
-    const cards = cardsRef.current
+    const cards = cardsRef.current;
 
-    gsap.fromTo(cards,
+    gsap.fromTo(
+      cards,
       {
         opacity: 0,
         y: 50,
-        rotationY: 15
+        rotationY: 15,
       },
       {
         opacity: 1,
@@ -54,21 +59,24 @@ const Testimonials = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 70%",
-          toggleActions: "play none none reverse"
-        }
+          toggleActions: "play none none reverse",
+        },
       }
-    )
-  }, [])
+    );
+  }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 lg:py-32 bg-stone-100 scroll-reveal">
+    <section
+      ref={sectionRef}
+      className="py-20 lg:py-32 bg-stone-100 scroll-reveal"
+    >
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
             Client <span className="gradient-text">Feedback</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Don't just take our word for it. Here's what our clients say about 
+            Don't just take our word for it. Here's what our clients say about
             working with Notfin Studios.
           </p>
         </div>
@@ -77,17 +85,17 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              ref={el => cardsRef.current[index] = el}
+              ref={(el) => (cardsRef.current[index] = el)}
               className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-500 hover-lift"
             >
               <div className="mb-6">
                 <span className="text-6xl text-orange-600 leading-none">"</span>
               </div>
-              
+
               <blockquote className="text-lg text-gray-700 leading-relaxed mb-8 italic">
                 {testimonial.quote}
               </blockquote>
-              
+
               <div className="flex items-center">
                 <div className="w-12 h-12 bg-stone-200 rounded-full flex items-center justify-center mr-4">
                   <span className="text-orange-600 font-bold text-lg">
@@ -108,7 +116,7 @@ const Testimonials = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Testimonials
+export default Testimonials;
